@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <title>Departments — CivicAI Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <div class="admin-layout">
+    <div class="admin-backdrop" id="adminBackdrop"></div>
+
+    <aside class="admin-sidebar" id="adminSidebar" aria-label="Admin navigation">
+      <a href="../index.html" class="brand">
+        <span class="brand-icon" aria-hidden="true"><i class="fa-solid fa-shield-halved"></i></span>
+        <span class="brand-text"><strong>CivicAI</strong><span>Admin Portal</span></span>
+      </a>
+      <nav class="admin-nav">
+        <a href="dashboard.html"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i> Dashboard</a>
+        <a href="complaints.html"><i class="fa-solid fa-list-check" aria-hidden="true"></i> Manage Complaints</a>
+        <a href="departments.html" class="active"><i class="fa-solid fa-building-columns" aria-hidden="true"></i> Departments</a>
+        <a href="users.html"><i class="fa-solid fa-users" aria-hidden="true"></i> Citizens</a>
+        <a href="../user/dashboard.html"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Citizen View</a>
+      </nav>
+      <button type="button" class="btn btn-secondary" id="adminLogoutBtn" style="color:var(--danger);justify-content:flex-start;">
+        <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Sign Out
+      </button>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <button type="button" class="mobile-toggle" id="adminMenuBtn" aria-label="Toggle admin menu"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
+          <strong style="font-size:18px;">Municipal Departments</strong>
+        </div>
+        <span class="pill pill-indigo"><i class="fa-solid fa-user-shield" aria-hidden="true"></i> Municipal Admin</span>
+      </header>
+
+      <main class="page-shell">
+        <div class="container">
+          <div class="grid-2">
+            <article class="card">
+              <div class="card-icon icon-indigo"><i class="fa-solid fa-road" aria-hidden="true"></i></div>
+              <h3>Public Works &amp; Roads</h3>
+              <p>Handles potholes, resurfacing, sidewalks, and traffic signage. Target SLA: 88%.</p>
+            </article>
+            <article class="card">
+              <div class="card-icon icon-blue"><i class="fa-solid fa-droplet" aria-hidden="true"></i></div>
+              <h3>Water Supply &amp; Drainage</h3>
+              <p>Handles pipeline leaks, water pressure, and storm drain clearing. Target SLA: 94%.</p>
+            </article>
+            <article class="card">
+              <div class="card-icon icon-amber"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i></div>
+              <h3>Electricity &amp; Streetlights</h3>
+              <p>Handles streetlight outages, pole repairs, and grid safety. Target SLA: 85%.</p>
+            </article>
+            <article class="card">
+              <div class="card-icon icon-green"><i class="fa-solid fa-recycle" aria-hidden="true"></i></div>
+              <h3>Sanitation &amp; Waste</h3>
+              <p>Handles waste collection routes, public bins, and street cleaning. Target SLA: 91%.</p>
+            </article>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/app.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

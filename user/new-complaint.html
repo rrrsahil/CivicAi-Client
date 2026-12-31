@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <title>File New Complaint — CivicAI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html" class="brand">
+        <span class="brand-icon" aria-hidden="true"><i class="fa-solid fa-shield-halved"></i></span>
+        <span class="brand-text"><strong>CivicAI</strong><span>Citizen Portal</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Citizen navigation">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="complaint-history.html" class="nav-link">My Complaints</a>
+        <a href="track-complaint.html" class="nav-link">Track Complaint</a>
+        <a href="ai-assistant.html" class="nav-link">AI Assistant</a>
+      </nav>
+      <div class="header-actions">
+        <a href="notifications.html" class="icon-btn" aria-label="Notifications"><i class="fa-regular fa-bell" aria-hidden="true"></i><span class="notif-badge">3</span></a>
+        <div class="profile-menu" id="profileMenu">
+          <button type="button" class="profile-trigger" id="profileTrigger" aria-expanded="false" aria-haspopup="true">
+            <span class="avatar" id="navUserAvatar">RS</span>
+            <span class="profile-meta"><strong id="navUserName">Rakesh Sharma</strong><span id="navUserLocation">Vadodara, Gujarat</span></span>
+            <i class="fa-solid fa-chevron-down" style="font-size:11px;color:var(--text-muted);" aria-hidden="true"></i>
+          </button>
+          <div class="profile-dropdown" id="profileDropdown">
+            <div class="dropdown-header"><strong id="dropdownUserName">Rakesh Sharma</strong><span id="dropdownUserEmail">citizen@civicai.gov</span></div>
+            <a href="profile.html" class="dropdown-item"><i class="fa-regular fa-user" aria-hidden="true"></i> My Profile</a>
+            <a href="notifications.html" class="dropdown-item"><i class="fa-regular fa-bell" aria-hidden="true"></i> Notifications</a>
+            <a href="feedback.html" class="dropdown-item"><i class="fa-regular fa-star" aria-hidden="true"></i> Feedback</a>
+            <button type="button" class="dropdown-item danger" id="logoutBtn"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Sign Out</button>
+          </div>
+        </div>
+        <button type="button" class="mobile-toggle" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
+      </div>
+    </div>
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="../index.html" class="nav-link">Home</a>
+      <a href="dashboard.html" class="nav-link">Dashboard</a>
+      <a href="new-complaint.html" class="nav-link active">File Complaint</a>
+      <a href="complaint-history.html" class="nav-link">My Complaints</a>
+      <a href="track-complaint.html" class="nav-link">Track Complaint</a>
+      <a href="ai-assistant.html" class="nav-link">AI Assistant</a>
+      <a href="profile.html" class="nav-link">My Profile</a>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <div class="container" style="max-width:860px;">
+      <div class="page-head">
+        <div>
+          <h1>File a New Complaint</h1>
+          <p>Provide clear details so CivicAI can route your issue to the right municipal team.</p>
+        </div>
+      </div>
+
+      <section class="panel">
+        <div class="panel-body">
+          <form id="newComplaintForm" style="display:flex;flex-direction:column;gap:16px;">
+            <div class="form-group">
+              <label for="cmpTitle">Issue Title</label>
+              <input type="text" id="cmpTitle" class="form-control" placeholder="e.g., Broken streetlight on Oak Avenue" required />
+            </div>
+
+            <div class="grid-2">
+              <div class="form-group">
+                <label for="cmpCategory">Category / Department</label>
+                <select id="cmpCategory" class="form-control" required>
+                  <option value="Public Works">Roads &amp; Infrastructure (Public Works)</option>
+                  <option value="Water Supply">Water Supply &amp; Drainage</option>
+                  <option value="Electricity Department">Street Lighting &amp; Power</option>
+                  <option value="Sanitation">Sanitation &amp; Waste</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="cmpPriority">Priority</label>
+                <select id="cmpPriority" class="form-control">
+                  <option value="Medium">Medium</option>
+                  <option value="High">High (Safety Hazard)</option>
+                  <option value="Low">Low</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="cmpLocation">Location / Landmark</label>
+              <input type="text" id="cmpLocation" class="form-control" placeholder="Street name, ward, or nearby landmark" required />
+            </div>
+
+            <div class="form-group">
+              <label for="cmpDesc">Description</label>
+              <textarea id="cmpDesc" class="form-control" placeholder="Describe the problem and how long it has been occurring..." required></textarea>
+            </div>
+
+            <div class="form-group">
+              <label>Evidence (Optional — up to 5 PNG, JPG, or MP4 files, max 20 MB each)</label>
+              <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Upload evidence files">
+                <i class="fa-solid fa-cloud-arrow-up" style="font-size:28px;color:var(--primary);" aria-hidden="true"></i>
+                <p style="margin-top:8px;font-weight:600;">Drag &amp; drop files here, or click to browse</p>
+                <input type="file" id="fileInput" accept="image/png,image/jpeg,video/mp4" multiple hidden />
+              </div>
+              <div class="file-list" id="fileList"></div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+              <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Submit Complaint
+            </button>
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="../js/app.js"></script>
+  <script>
+    (function () {
+      const dropzone = document.getElementById("dropzone");
+      const fileInput = document.getElementById("fileInput");
+      const fileList = document.getElementById("fileList");
+      let files = [];
+
+      const renderFiles = () => {
+        fileList.innerHTML = "";
+        files.forEach((f, idx) => {
+          const item = document.createElement("div");
+          item.className = "file-item";
+          item.innerHTML = `<span><i class="fa-regular fa-file" aria-hidden="true"></i> ${f.name} (${(f.size / 1024).toFixed(1)} KB)</span>`;
+          const rm = document.createElement("button");
+          rm.type = "button";
+          rm.className = "btn btn-secondary btn-sm";
+          rm.setAttribute("aria-label", `Remove ${f.name}`);
+          rm.innerHTML = '<i class="fa-solid fa-xmark" aria-hidden="true"></i>';
+          rm.addEventListener("click", () => {
+            files.splice(idx, 1);
+            renderFiles();
+          });
+          item.appendChild(rm);
+          fileList.appendChild(item);
+        });
+      };
+
+      const addFiles = (incoming) => {
+        for (const f of Array.from(incoming)) {
+          if (files.length >= 5) {
+            window.civicaiToast("Maximum 5 files allowed.", "error");
+            break;
+          }
+          if (f.size > 20 * 1024 * 1024) {
+            window.civicaiToast(`${f.name} exceeds the 20 MB limit.`, "error");
+            continue;
+          }
+          files.push(f);
+        }
+        renderFiles();
+      };
+
+      dropzone.addEventListener("click", () => fileInput.click());
+      fileInput.addEventListener("change", (e) => addFiles(e.target.files));
+      dropzone.addEventListener("dragover", (e) => { e.preventDefault(); dropzone.classList.add("drag-active"); });
+      dropzone.addEventListener("dragleave", () => dropzone.classList.remove("drag-active"));
+      dropzone.addEventListener("drop", (e) => {
+        e.preventDefault();
+        dropzone.classList.remove("drag-active");
+        addFiles(e.dataTransfer.files);
+      });
+
+      document.getElementById("newComplaintForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const profile = window.CivicAIData.getProfile();
+        const id = `C-${Math.floor(1000 + Math.random() * 9000)}`;
+        window.CivicAIData.addComplaint({
+          id,
+          title: document.getElementById("cmpTitle").value.trim(),
+          category: document.getElementById("cmpCategory").value,
+          department: document.getElementById("cmpCategory").value,
+          location: document.getElementById("cmpLocation").value.trim(),
+          citizen: profile.fullName,
+          priority: document.getElementById("cmpPriority").value,
+          status: "Pending",
+          date: "Oct 25, 2026",
+          description: document.getElementById("cmpDesc").value.trim(),
+        });
+        window.civicaiToast(`Complaint #${id} submitted successfully!`);
+        setTimeout(() => {
+          window.location.href = `complaint-details.html?id=${encodeURIComponent(id)}`;
+        }, 700);
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <title>Track Complaint — CivicAI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html" class="brand">
+        <span class="brand-icon" aria-hidden="true"><i class="fa-solid fa-shield-halved"></i></span>
+        <span class="brand-text"><strong>CivicAI</strong><span>Citizen Portal</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Citizen navigation">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="complaint-history.html" class="nav-link">My Complaints</a>
+        <a href="track-complaint.html" class="nav-link active">Track Complaint</a>
+        <a href="ai-assistant.html" class="nav-link">AI Assistant</a>
+      </nav>
+      <div class="header-actions">
+        <a href="notifications.html" class="icon-btn" aria-label="Notifications"><i class="fa-regular fa-bell" aria-hidden="true"></i><span class="notif-badge">3</span></a>
+        <div class="profile-menu" id="profileMenu">
+          <button type="button" class="profile-trigger" id="profileTrigger" aria-expanded="false" aria-haspopup="true">
+            <span class="avatar" id="navUserAvatar">RS</span>
+            <span class="profile-meta"><strong id="navUserName">Rakesh Sharma</strong><span id="navUserLocation">Vadodara, Gujarat</span></span>
+            <i class="fa-solid fa-chevron-down" style="font-size:11px;color:var(--text-muted);" aria-hidden="true"></i>
+          </button>
+          <div class="profile-dropdown" id="profileDropdown">
+            <div class="dropdown-header"><strong id="dropdownUserName">Rakesh Sharma</strong><span id="dropdownUserEmail">citizen@civicai.gov</span></div>
+            <a href="profile.html" class="dropdown-item"><i class="fa-regular fa-user" aria-hidden="true"></i> My Profile</a>
+            <a href="notifications.html" class="dropdown-item"><i class="fa-regular fa-bell" aria-hidden="true"></i> Notifications</a>
+            <a href="feedback.html" class="dropdown-item"><i class="fa-regular fa-star" aria-hidden="true"></i> Feedback</a>
+            <button type="button" class="dropdown-item danger" id="logoutBtn"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Sign Out</button>
+          </div>
+        </div>
+        <button type="button" class="mobile-toggle" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
+      </div>
+    </div>
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="../index.html" class="nav-link">Home</a>
+      <a href="dashboard.html" class="nav-link">Dashboard</a>
+      <a href="new-complaint.html" class="nav-link">File Complaint</a>
+      <a href="complaint-history.html" class="nav-link">My Complaints</a>
+      <a href="track-complaint.html" class="nav-link active">Track Complaint</a>
+      <a href="ai-assistant.html" class="nav-link">AI Assistant</a>
+      <a href="profile.html" class="nav-link">My Profile</a>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <div class="container" style="max-width:860px;">
+      <div class="page-head">
+        <div>
+          <h1>Track Complaint</h1>
+          <p>Enter your ticket ID (e.g., C-8492) to view real-time resolution progress.</p>
+        </div>
+        <a href="complaint-history.html" class="btn btn-secondary">View My Complaints</a>
+      </div>
+
+      <section class="panel" style="margin-bottom:24px;">
+        <div class="panel-body">
+          <form id="trackForm" style="display:flex;flex-wrap:wrap;gap:10px;">
+            <input type="text" id="trackInput" class="form-control" style="flex:1;min-width:200px;" placeholder="Enter Ticket ID (e.g., C-8492)" value="C-8492" required />
+            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Track Status</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="panel" id="trackResultPanel">
+        <div class="panel-head">
+          <h2 id="trackTitle">#C-8492 — Severe Pothole on Main St.</h2>
+          <span class="pill pill-progress" id="trackStatusPill">In Progress</span>
+        </div>
+        <div class="panel-body">
+          <p id="trackMeta" style="font-size:14px;color:var(--text-secondary);margin-bottom:20px;"></p>
+          <div class="timeline" id="trackTimeline"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="../js/app.js"></script>
+  <script>
+    (function () {
+      function renderTicket(rawId) {
+        const cleanId = rawId.replace(/^#/, "").trim().toUpperCase();
+        const list = window.CivicAIData.getComplaints();
+        const item = list.find((c) => c.id.toUpperCase() === cleanId);
+
+        if (!item) {
+          window.civicaiToast(`No ticket found for #${cleanId}.`, "error");
+          return;
+        }
+
+        document.getElementById("trackTitle").textContent = `#${item.id} — ${item.title}`;
+        const pill = document.getElementById("trackStatusPill");
+        pill.textContent = item.status;
+        pill.className = `pill ${item.status === "Resolved" ? "pill-resolved" : item.status === "In Progress" ? "pill-progress" : "pill-pending"}`;
+        document.getElementById("trackMeta").textContent = `${item.department} • ${item.location} • Filed ${item.date}`;
+
+        const steps = [
+          { label: "Complaint Submitted", detail: "Ticket registered and assigned reference ID.", done: true },
+          { label: "Routed to Department", detail: `Assigned to ${item.department}.`, done: item.status !== "Pending" },
+          { label: "Field Inspection & Work", detail: "Crew dispatched to inspect and resolve.", done: item.status === "Resolved", current: item.status === "In Progress" },
+          { label: "Resolved & Closed", detail: "Issue marked resolved by municipal team.", done: item.status === "Resolved" },
+        ];
+
+        document.getElementById("trackTimeline").innerHTML = steps.map((s) => `
+          <div class="timeline-step ${s.done ? "done" : s.current ? "current" : ""}">
+            <strong>${s.label}</strong>
+            <p style="font-size:13px;color:var(--text-secondary);">${s.detail}</p>
+          </div>
+        `).join("");
+      }
+
+      document.getElementById("trackForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        renderTicket(document.getElementById("trackInput").value);
+      });
+
+      renderTicket("C-8492");
+    })();
+  </script>
+</body>
+</html>

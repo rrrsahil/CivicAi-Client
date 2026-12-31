@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="civicaiGrad" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5146e5" />
+      <stop offset="100%" stop-color="#3b82f6" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#civicaiGrad)" />
+  <path
+    d="M32 12L48 18.5V31.5C48 41.2 41.2 49.6 32 52C22.8 49.6 16 41.2 16 31.5V18.5L32 12Z"
+    fill="rgba(255,255,255,0.16)"
+    stroke="#ffffff"
+    stroke-width="2.5"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M32 22L34.4 28.6L41 31L34.4 33.4L32 40L29.6 33.4L23 31L29.6 28.6L32 22Z"
+    fill="#ffffff"
+  />
+</svg>

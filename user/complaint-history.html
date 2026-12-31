@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <title>My Complaints — CivicAI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html" class="brand">
+        <span class="brand-icon" aria-hidden="true"><i class="fa-solid fa-shield-halved"></i></span>
+        <span class="brand-text"><strong>CivicAI</strong><span>Citizen Portal</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Citizen navigation">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="complaint-history.html" class="nav-link active">My Complaints</a>
+        <a href="track-complaint.html" class="nav-link">Track Complaint</a>
+        <a href="ai-assistant.html" class="nav-link">AI Assistant</a>
+      </nav>
+      <div class="header-actions">
+        <a href="notifications.html" class="icon-btn" aria-label="Notifications"><i class="fa-regular fa-bell" aria-hidden="true"></i><span class="notif-badge">3</span></a>
+        <div class="profile-menu" id="profileMenu">
+          <button type="button" class="profile-trigger" id="profileTrigger" aria-expanded="false" aria-haspopup="true">
+            <span class="avatar" id="navUserAvatar">RS</span>
+            <span class="profile-meta"><strong id="navUserName">Rakesh Sharma</strong><span id="navUserLocation">Vadodara, Gujarat</span></span>
+            <i class="fa-solid fa-chevron-down" style="font-size:11px;color:var(--text-muted);" aria-hidden="true"></i>
+          </button>
+          <div class="profile-dropdown" id="profileDropdown">
+            <div class="dropdown-header"><strong id="dropdownUserName">Rakesh Sharma</strong><span id="dropdownUserEmail">citizen@civicai.gov</span></div>
+            <a href="profile.html" class="dropdown-item"><i class="fa-regular fa-user" aria-hidden="true"></i> My Profile</a>
+            <a href="notifications.html" class="dropdown-item"><i class="fa-regular fa-bell" aria-hidden="true"></i> Notifications</a>
+            <a href="feedback.html" class="dropdown-item"><i class="fa-regular fa-star" aria-hidden="true"></i> Feedback</a>
+            <button type="button" class="dropdown-item danger" id="logoutBtn"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Sign Out</button>
+          </div>
+        </div>
+        <button type="button" class="mobile-toggle" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
+      </div>
+    </div>
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="../index.html" class="nav-link">Home</a>
+      <a href="dashboard.html" class="nav-link">Dashboard</a>
+      <a href="new-complaint.html" class="nav-link">File Complaint</a>
+      <a href="complaint-history.html" class="nav-link active">My Complaints</a>
+      <a href="track-complaint.html" class="nav-link">Track Complaint</a>
+      <a href="ai-assistant.html" class="nav-link">AI Assistant</a>
+      <a href="profile.html" class="nav-link">My Profile</a>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <div class="container">
+      <div class="page-head">
+        <div>
+          <h1>My Complaints</h1>
+          <p>Search and filter all civic grievances you have submitted.</p>
+        </div>
+        <a href="new-complaint.html" class="btn btn-primary"><i class="fa-solid fa-plus" aria-hidden="true"></i> File New Complaint</a>
+      </div>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Complaint History</h2>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <input type="search" id="historySearch" class="form-control" style="min-height:36px;width:220px;" placeholder="Search ID or title..." aria-label="Search complaints" />
+            <select id="historyFilter" class="form-control" style="min-height:36px;width:150px;" aria-label="Filter by status">
+              <option value="All">All Statuses</option>
+              <option value="Pending">Pending</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Resolved">Resolved</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Ticket ID</th>
+                <th>Issue</th>
+                <th>Department</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="historyBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="../js/app.js"></script>
+  <script>
+    (function () {
+      const tbody = document.getElementById("historyBody");
+      const search = document.getElementById("historySearch");
+      const filter = document.getElementById("historyFilter");
+
+      function render() {
+        const q = search.value.trim().toLowerCase();
+        const st = filter.value;
+        const list = window.CivicAIData.getComplaints().filter((c) => {
+          const okSt = st === "All" || c.status === st;
+          const okQ = !q || c.id.toLowerCase().includes(q) || c.title.toLowerCase().includes(q);
+          return okSt && okQ;
+        });
+
+        const pill = (s) => (s === "Resolved" ? "pill-resolved" : s === "In Progress" ? "pill-progress" : "pill-pending");
+        tbody.innerHTML = list.length
+          ? list.map((c) => `
+              <tr>
+                <td><strong>#${c.id}</strong></td>
+                <td>${c.title}</td>
+                <td>${c.department}</td>
+                <td>${c.date}</td>
+                <td><span class="pill ${pill(c.status)}">${c.status}</span></td>
+                <td><a href="complaint-details.html?id=${encodeURIComponent(c.id)}" class="btn btn-secondary btn-sm">Details</a></td>
+              </tr>
+            `).join("")
+          : '<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:24px;">No complaints match your search.</td></tr>';
+      }
+
+      search.addEventListener("input", render);
+      filter.addEventListener("change", render);
+      render();
+    })();
+  </script>
+</body>
+</html>
