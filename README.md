@@ -63,12 +63,6 @@ You can also register a new citizen account on `register.html` (stored locally i
 ### Admin Dashboard (Desktop)
 ![Admin Dashboard](screenshots/admin-dashboard.png)
 
-### Home Page (Mobile)
-![Home Page Mobile](screenshots/home-mobile.png)
-
-### Admin Dashboard (Mobile)
-![Admin Dashboard Mobile](screenshots/admin-mobile.png)
-
 ## 🛠️ Technologies Used
 
 | Technology | Purpose |
